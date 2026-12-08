@@ -3,49 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>marsnet.ge — მომხმარებელთა ინფორმაცია</title>
-<meta name="description" content="marsnet.ge — მომსახურების პირობები, ტარიფები, საჩივრების წარდგენის წესი და მომხმარებლის უფლებები.">
+<title>marsnet.ge — უსადენო ინტერნეტი</title>
+<meta name="description" content="marsnet.ge — უსადენო ინტერნეტის ტარიფები, მომსახურების პირობები, საჩივრების წესი და მომხმარებლის უფლებები.">
 <style>
   :root{
-    --bg:#ffffff; --fg:#1a1a1a; --muted:#555; --accent:#0b5cad; --line:#d9dee5;
-    --soft:#f4f7fb; --todo:#fff3a3;
+    --blue:#0b5cad; --blue-2:#1d7ae0; --navy:#0c2340; --sky:#eaf3fd;
+    --ink:#14202e; --muted:#5b6b7c; --line:#dbe4ee; --white:#ffffff;
+    --todo:#fff1a8; --radius:18px; --shadow:0 10px 30px rgba(12,35,64,.10);
   }
   *{box-sizing:border-box}
-  html{font-size:18px}
-  body{margin:0;font-family:"Noto Sans Georgian","Sylfaen",system-ui,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
-  a{color:var(--accent)}
-  a:focus,button:focus{outline:3px solid var(--accent);outline-offset:2px}
-  .skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:8px 12px;z-index:10}
+  html{scroll-behavior:smooth;font-size:17px}
+  body{margin:0;font-family:"Noto Sans Georgian","Sylfaen",system-ui,sans-serif;color:var(--ink);background:#f6f9fc;line-height:1.7}
+  a{color:var(--blue)}
+  a:focus,button:focus{outline:3px solid var(--blue-2);outline-offset:3px}
+  .skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:8px 12px;z-index:50}
   .skip:focus{left:8px;top:8px}
-  header{background:#0c2340;color:#fff;padding:16px 0}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  .brand{font-size:1.6rem;font-weight:700;letter-spacing:.5px;margin:0}
-  .brand small{display:block;font-size:.9rem;font-weight:400;opacity:.85}
-  nav ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
-  nav a{color:#fff;text-decoration:none;font-size:.95rem;border-bottom:1px solid transparent}
-  nav a:hover,nav a:focus{border-bottom-color:#fff}
-  main{padding:32px 0 56px}
-  section{margin:0 0 48px;scroll-margin-top:16px}
-  h1{font-size:2rem;margin:0 0 8px}
-  h2{font-size:1.5rem;margin:0 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
-  h3{font-size:1.15rem;margin:22px 0 8px}
-  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
-  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
-  th{background:var(--soft)}
-  .box{background:var(--soft);border-left:4px solid var(--accent);padding:14px 18px;border-radius:4px;margin:16px 0}
-  .todo{background:var(--todo);padding:0 4px;border-radius:3px;font-weight:600}
-  .steps{counter-reset:s;list-style:none;padding:0}
-  .steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;margin:10px 0;border:1px solid var(--line);border-radius:6px}
-  .steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:26px;font-weight:700}
-  dl{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:8px 16px;margin:12px 0}
-  dt{font-weight:600;color:var(--muted)}
-  dd{margin:0}
-  footer{background:#0c2340;color:#dfe7f2;padding:24px 0;font-size:.95rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .todo{background:var(--todo);padding:0 6px;border-radius:4px;font-weight:600;color:#3b3200}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+  .logo{font-weight:800;font-size:1.45rem;letter-spacing:.5px;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo i{display:inline-block;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue-2));box-shadow:var(--shadow)}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;flex-wrap:wrap}
+  nav a{color:var(--navy);text-decoration:none;font-size:.95rem;font-weight:600}
+  nav a:hover{color:var(--blue)}
+  .hotline{background:var(--blue);color:#fff !important;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;white-space:nowrap}
+
+  /* hero */
+  .hero{background:linear-gradient(120deg,var(--navy) 0%,var(--blue) 60%,var(--blue-2) 100%);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero h1{font-size:2.9rem;line-height:1.2;margin:0 0 16px;max-width:760px;font-weight:800}
+  .hero p{font-size:1.15rem;max-width:620px;opacity:.92;margin:0 0 28px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+  .btn-light{background:#fff;color:var(--navy)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.6);color:#fff}
+  .hero-stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+  .hero-stats div{font-size:.95rem;opacity:.9}
+  .hero-stats b{display:block;font-size:1.6rem}
+
+  section{padding:76px 0}
+  .alt{background:var(--white)}
+  .eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.8rem;margin:0 0 8px}
+  h2{font-size:2.1rem;margin:0 0 12px;color:var(--navy);line-height:1.25}
+  .lead{color:var(--muted);max-width:700px;margin:0 0 36px}
+  h3{color:var(--navy);margin:0 0 10px;font-size:1.2rem}
+
+  /* tariffs */
+  .tabs{display:inline-flex;background:var(--sky);border-radius:999px;padding:5px;margin-bottom:30px}
+  .tabs button{border:0;background:transparent;padding:11px 22px;border-radius:999px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:var(--shadow)}
+  .plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .2s}
+  .plan:hover{transform:translateY(-4px)}
+  .plan .speed{font-size:2rem;font-weight:800;color:var(--navy)}
+  .plan .speed small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .plan .price{margin:12px 0 18px;font-size:1.4rem;font-weight:800;color:var(--blue)}
+  .plan .price small{font-size:.9rem;color:var(--muted);font-weight:600}
+  .plan .tag{display:inline-block;background:var(--sky);color:var(--blue);font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  .plan a.more{color:var(--blue);font-weight:700;text-decoration:none}
+  .note{margin-top:22px;color:var(--muted);font-size:.95rem}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .feature{padding:24px;border-radius:var(--radius);background:var(--sky)}
+  .feature .ico{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
+
+  /* steps */
+  .steps{counter-reset:s;display:grid;gap:14px;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 74px;position:relative;box-shadow:var(--shadow)}
+  .steps li::before{content:counter(s);position:absolute;left:20px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+  /* defender + contacts */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0}
+  .card dt{color:var(--muted);font-weight:600}
+  .card dd{margin:0}
+  .dark{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:0}
+  .dark h3,.dark .eyebrow{color:#fff}
+  .dark a{color:#fff}
+
+  /* rights */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .two ul{margin:0;padding-left:20px}
+  .two li{margin-bottom:8px}
+
+  .access{background:var(--sky);border-radius:var(--radius);padding:26px 28px}
+
+  footer{background:var(--navy);color:#cfdbea;padding:44px 0 36px;font-size:.95rem}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+  footer b{color:#fff}
   footer a{color:#fff}
-  @media (max-width:640px){
-    html{font-size:17px}
-    dl{grid-template-columns:1fr}
-    th,td{font-size:.9rem;padding:8px}
+
+  @media (max-width:820px){
+    html{font-size:16px}
+    .hero{padding:64px 0 72px}
+    .hero h1{font-size:2.2rem}
+    h2{font-size:1.7rem}
+    nav{display:none}
+    .split,.two,footer .cols{grid-template-columns:1fr}
+    .top .wrap{height:64px}
   }
 </style>
 </head>
@@ -53,173 +113,238 @@
 
 <a class="skip" href="#main">მთავარ შინაარსზე გადასვლა</a>
 
-<header>
+<header class="top">
   <div class="wrap">
-    <p class="brand">MARSNET<small>ინტერნეტ მომსახურების მიმწოდებელი</small></p>
+    <a class="logo" href="#"><i aria-hidden="true"></i>MARSNET</a>
     <nav aria-label="მთავარი ნავიგაცია">
       <ul>
-        <li><a href="#kompania">კომპანიის შესახებ</a></li>
-        <li><a href="#momsaxureba">მომსახურებები და ტარიფები</a></li>
-        <li><a href="#xelshekrulebebi">ტიპური ხელშეკრულებები</a></li>
-        <li><a href="#sachivrebi">საჩივრები და დავა</a></li>
-        <li><a href="#uflebebi">უფლებები და ვალდებულებები</a></li>
-        <li><a href="#defender">მომხმარებელთა დამცველი</a></li>
+        <li><a href="#tarifebi">ტარიფები</a></li>
+        <li><a href="#upiratesobebi">უპირატესობები</a></li>
+        <li><a href="#sachivrebi">საჩივრები</a></li>
+        <li><a href="#defender">დამცველი</a></li>
         <li><a href="#kontaktebi">კონტაქტი</a></li>
-        <li><a href="#xelmisawvdomoba">ხელმისაწვდომობა</a></li>
       </ul>
     </nav>
+    <a class="hotline" href="tel:+995000000000">24/7 <span class="todo">[ნომერი]</span></a>
   </div>
 </header>
 
 <main id="main">
-<div class="wrap">
 
-  <section aria-labelledby="h-intro">
-    <h1 id="h-intro">მომხმარებელთა ინფორმაცია</h1>
-    <p>ეს გვერდი შეიცავს ინფორმაციას კომპანიის, მის მიერ შეთავაზებული მომსახურებების, მომსახურების პირობების, საჩივრების წარდგენის წესისა და მომხმარებლის უფლება-ვალდებულებების შესახებ. ინფორმაცია განთავსებულია საქართველოს კომუნიკაციების ეროვნული კომისიის 2006 წლის 17 მარტის N3 დადგენილებით დამტკიცებული „ელექტრონული კომუნიკაციების სფეროში მომსახურების მიწოდების წესებისა და მომხმარებელთა უფლებების დაცვის შესახებ“ რეგლამენტის მე-5 მუხლის შესაბამისად.</p>
-    <p>ინფორმაციის ცხელი ხაზი (24 საათი): <strong><span class="todo">[ცხელი ხაზის ნომერი]</span></strong></p>
-  </section>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <h1>სწრაფი და სტაბილური უსადენო ინტერნეტი</h1>
+      <p>მარტივი ტარიფები ფიზიკური და იურიდიული პირებისთვის. მომსახურების პირობები, საჩივრის წესი და თქვენი უფლებები — ყველაფერი ერთ ადგილას, გამჭვირვალედ.</p>
+      <div class="btns">
+        <a class="btn btn-light" href="#tarifebi">ტარიფების ნახვა</a>
+        <a class="btn btn-ghost" href="#kontaktebi">კონტაქტი</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>24/7</b>ცხელი ხაზი</div>
+        <div><b>10–40 მბ/წმ</b>ფიზიკური პირებისთვის</div>
+        <div><b>10–50 მბ/წმ</b>იურიდიული პირებისთვის</div>
+      </div>
+    </div>
+  </div>
 
-  <section id="kompania" aria-labelledby="h-kompania">
-    <h2 id="h-kompania">კომპანიის შესახებ</h2>
-    <dl>
-      <dt>კომპანიის სახელწოდება</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>სამართლებრივი ფორმა</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>საიდენტიფიკაციო კოდი</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>იურიდიული მისამართი</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>ვებგვერდი</dt><dd><a href="https://marsnet.ge">https://marsnet.ge</a></dd>
-      <dt>ელ-ფოსტა</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>ცხელი ხაზი (24 სთ)</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>სალიცენზიო / ავტორიზაციის ინფორმაცია</dt><dd><span class="todo">[კომისიის ავტორიზაციის ნომერი და თარიღი]</span></dd>
-      <dt>ხელმძღვანელი პირი</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-    </dl>
-  </section>
+  <!-- TARIFFS -->
+  <section id="tarifebi" aria-labelledby="h-tarifebi">
+    <div class="wrap">
+      <p class="eyebrow">ტარიფები</p>
+      <h2 id="h-tarifebi">აირჩიეთ თქვენი პაკეტი</h2>
+      <p class="lead">ფასები მოცემულია თვეში, დღგ-ის ჩათვლით. ინდივიდუალურად შეთანხმებული პირობები ამ სიაში არ შედის.</p>
 
-  <section id="momsaxureba" aria-labelledby="h-momsaxureba">
-    <h2 id="h-momsaxureba">მომსახურებები და ტარიფები</h2>
-    <p>ქვემოთ მოცემულია კომპანიის მიერ შეთავაზებული მომსახურებები და ტარიფები. ინდივიდუალურად შეთანხმებული პირობები ამ ჩამონათვალში არ შედის.</p>
-    <h3>უსადენო ინტერნეტი (Wi-Fi) — ფიზიკური პირებისთვის</h3>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col" style="background:#0b5cad;color:#fff">სიჩქარე</th>
-          <th scope="col" style="background:#0b5cad;color:#fff">ფასი (თვეში)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>10 მბ/წმ</td><td>25 ₾</td></tr>
-        <tr><td>12 მბ/წმ</td><td>30 ₾</td></tr>
-        <tr><td>15 მბ/წმ</td><td>35 ₾</td></tr>
-        <tr><td>18 მბ/წმ</td><td>40 ₾</td></tr>
-        <tr><td>20 მბ/წმ</td><td>50 ₾</td></tr>
-        <tr><td>25 მბ/წმ</td><td>60 ₾</td></tr>
-        <tr><td>30 მბ/წმ</td><td>70 ₾</td></tr>
-        <tr><td>35 მბ/წმ</td><td>80 ₾</td></tr>
-        <tr><td>40 მბ/წმ</td><td>100 ₾</td></tr>
-      </tbody>
-    </table>
-    <h3>უსადენო ინტერნეტი (Wi-Fi) — იურიდიული პირებისთვის</h3>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col" style="background:#0b5cad;color:#fff">სიჩქარე</th>
-          <th scope="col" style="background:#0b5cad;color:#fff">ფასი (თვეში)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>10 მბ/წმ</td><td>50 ₾</td></tr>
-        <tr><td>20 მბ/წმ</td><td>100 ₾</td></tr>
-        <tr><td>30 მბ/წმ</td><td>150 ₾</td></tr>
-        <tr><td>40 მბ/წმ</td><td>200 ₾</td></tr>
-        <tr><td>50 მბ/წმ</td><td>300 ₾</td></tr>
-      </tbody>
-    </table>
-    <p>ტიპური ხელშეკრულებისა და პირობების სანახავად იხილეთ <a href="#xelshekrulebebi">ტიპური ხელშეკრულებები</a>.</p>
-    <div class="box">
-      <p>ფასები მოცემულია დღგ-ის ჩათვლით. ფასები შეიძლება შეიცვალოს კომპანიის მიერ კანონმდებლობით დადგენილი წესით, მომხმარებლის წინასწარი შეტყობინებით.</p>
+      <div class="tabs" role="tablist" aria-label="ტარიფების ტიპი">
+        <button role="tab" aria-selected="true" aria-controls="phys" id="tab-phys" data-tab="phys">ფიზიკური პირები</button>
+        <button role="tab" aria-selected="false" aria-controls="legal" id="tab-legal" data-tab="legal">იურიდიული პირები</button>
+      </div>
+
+      <div id="phys" role="tabpanel" aria-labelledby="tab-phys" class="plans">
+        <div class="plan"><span class="tag">ბაზისური</span><div class="speed">10 <small>მბ/წმ</small></div><div class="price">25 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">12 <small>მბ/წმ</small></div><div class="price">30 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">15 <small>მბ/წმ</small></div><div class="price">35 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">18 <small>მბ/წმ</small></div><div class="price">40 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><span class="tag">პოპულარული</span><div class="speed">20 <small>მბ/წმ</small></div><div class="price">50 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">25 <small>მბ/წმ</small></div><div class="price">60 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">30 <small>მბ/წმ</small></div><div class="price">70 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">35 <small>მბ/წმ</small></div><div class="price">80 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><span class="tag">მაქსიმალური</span><div class="speed">40 <small>მბ/წმ</small></div><div class="price">100 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+      </div>
+
+      <div id="legal" role="tabpanel" aria-labelledby="tab-legal" class="plans" hidden>
+        <div class="plan"><div class="speed">10 <small>მბ/წმ</small></div><div class="price">50 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><span class="tag">პოპულარული</span><div class="speed">20 <small>მბ/წმ</small></div><div class="price">100 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">30 <small>მბ/წმ</small></div><div class="price">150 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><div class="speed">40 <small>მბ/წმ</small></div><div class="price">200 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+        <div class="plan"><span class="tag">მაქსიმალური</span><div class="speed">50 <small>მბ/წმ</small></div><div class="price">300 ₾ <small>/ თვე</small></div><a class="more" href="#xelshekrulebebi">პირობები →</a></div>
+      </div>
     </div>
   </section>
 
-  <section id="xelshekrulebebi" aria-labelledby="h-xelshekruleba">
-    <h2 id="h-xelshekrulebebi">ტიპური ხელშეკრულებები და მომსახურების პირობები</h2>
-    <p>თითოეული შეთავაზებული მომსახურების ან პაკეტისთვის ტიპური ხელშეკრულების / პირობების ტექსტი:</p>
-    <ul>
-      <li><a href="#" class="todo">[უსადენო ინტერნეტის ტიპური ხელშეკრულება — PDF ბმული]</a></li>
-    </ul>
-    <h3>ძირითადი პირობები</h3>
-    <ul>
-      <li>ხელშეკრულების საგანი, მომსახურების მოცულობა და სიჩქარე;</li>
-      <li>ფასი, გადახდის წესი და ვადა;</li>
-      <li>ხელშეკრულების მოქმედების ვადა და ვადამდე შეწყვეტის წესი;</li>
-      <li>მომსახურების შეწყვეტის ან შეჩერების საფუძვლები;</li>
-      <li>მომსახურების ხარისხი, შეფერხებისა და ავარიის შემთხვევაში ქმედებები;</li>
-      <li>პერსონალური მონაცემების დამუშავების წესი.</li>
-    </ul>
+  <!-- ADVANTAGES -->
+  <section id="upiratesobebi" class="alt" aria-labelledby="h-upir">
+    <div class="wrap">
+      <p class="eyebrow">რატომ marsnet</p>
+      <h2 id="h-upir">უპირატესობები</h2>
+      <p class="lead">ჩვენი მიზანია მარტივი, სტაბილური და გამჭვირვალე მომსახურება.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">1</div><h3>უსადენო წვდომა</h3><p>ინტერნეტი სახლში ან ოფისში, კაბელების გარეშე.</p></div>
+        <div class="feature"><div class="ico">2</div><h3>გამჭვირვალე ფასები</h3><p>ფასები დღგ-ის ჩათვლით, დამალული გადასახადების გარეშე.</p></div>
+        <div class="feature"><div class="ico">3</div><h3>24/7 მხარდაჭერა</h3><p>ცხელ ხაზზე ყოველთვის შეგიძლიათ დაგვიკავშირდეთ.</p></div>
+        <div class="feature"><div class="ico">4</div><h3>იურიდიულ პირებზეც</h3><p>ბიზნესისთვის ცალკე ტარიფები და პირობები.</p></div>
+      </div>
+    </div>
   </section>
 
-  <section id="sachivrebi" aria-labelledby="h-sachivrebi">
-    <h2 id="h-sachivrebi">საჩივრების წარდგენისა და დავის გადაწყვეტის წესი</h2>
-    <ol class="steps">
-      <li><strong>საჩივრის წარდგენა.</strong> საჩივარი შეგიძლიათ წარადგინოთ ცხელ ხაზზე, ელ-ფოსტით <span class="todo">[შეავსეთ]</span> ან ოფისში <span class="todo">[მისამართი]</span>.</li>
-      <li><strong>განხილვა.</strong> კომპანია საჩივარს განიხილავს და პასუხს გცემთ <span class="todo">[X]</span> სამუშაო დღის ვადაში.</li>
-      <li><strong>ხელმეორედ განხილვა.</strong> თუ პასუხით არ ხართ კმაყოფილი, შეგიძლიათ მოითხოვოთ საკითხის ხელმეორედ განხილვა <span class="todo">[ვადა / პროცედურა]</span>.</li>
-      <li><strong>მომხმარებელთა ინტერესების საზოგადოებრივი დამცველი.</strong> დავის შემთხვევაში შეგიძლიათ მიმართოთ მომხმარებელთა ინტერესების საზოგადოებრივი დამცველის სამსახურს (იხ. ქვემოთ).</li>
-      <li><strong>სასამართლო.</strong> დავა შეიძლება გადაწყდეს საქართველოს კანონმდებლობით დადგენილი წესით სასამართლოში.</li>
-    </ol>
+  <!-- CONTRACTS -->
+  <section id="xelshekrulebebi" aria-labelledby="h-xelsh">
+    <div class="wrap">
+      <p class="eyebrow">დოკუმენტები</p>
+      <h2 id="h-xelsh">ტიპური ხელშეკრულება და პირობები</h2>
+      <p class="lead">თითოეული პაკეტისთვის ტიპური ხელშეკრულება შეგიძლიათ ჩამოტვირთოთ:</p>
+      <div class="two">
+        <div class="card">
+          <h3>უსადენო ინტერნეტის ტიპური ხელშეკრულება</h3>
+          <p><a href="#" class="todo">[PDF ბმული]</a></p>
+        </div>
+        <div class="card">
+          <h3>ძირითადი პირობები</h3>
+          <ul>
+            <li>ხელშეკრულების საგანი, სიჩქარე და მოცულობა;</li>
+            <li>ფასი, გადახდის წესი და ვადა;</li>
+            <li>მოქმედების ვადა და ვადამდე შეწყვეტის წესი;</li>
+            <li>შეჩერებისა და შეწყვეტის საფუძვლები;</li>
+            <li>პერსონალური მონაცემების დამუშავება.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- COMPLAINTS -->
+  <section id="sachivrebi" class="alt" aria-labelledby="h-sach">
+    <div class="wrap">
+      <p class="eyebrow">საჩივრები</p>
+      <h2 id="h-sach">საჩივრის წარდგენისა და დავის წესი</h2>
+      <p class="lead">თუ რაიმე პრობლემა გაქვთ, ეს არის ნაბიჯები, რომელსაც მიჰყვებით:</p>
+      <ol class="steps">
+        <li><strong>საჩივრის წარდგენა.</strong> ცხელ ხაზზე <span class="todo">[ნომერი]</span>, ელ-ფოსტით <span class="todo">[ელ-ფოსტა]</span> ან ოფისში.</li>
+        <li><strong>განხილვა.</strong> კომპანია პასუხს გცემთ <span class="todo">[X]</span> სამუშაო დღის ვადაში.</li>
+        <li><strong>ხელმეორედ განხილვა.</strong> პასუხით უკმაყოფილობის შემთხვევაში მოითხოვეთ ხელმეორედ განხილვა.</li>
+        <li><strong>მომხმარებელთა ინტერესების დამცველი.</strong> დავის შემთხვევაში მიმართეთ საზოგადოებრივ დამცველს (იხ. ქვემოთ).</li>
+        <li><strong>სასამართლო.</strong> დავა შეიძლება გადაწყდეს საქართველოს კანონმდებლობით დადგენილი წესით.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RIGHTS -->
   <section id="uflebebi" aria-labelledby="h-uflebebi">
-    <h2 id="h-uflebebi">აბონენტის უფლებები და ვალდებულებები</h2>
-    <h3>აბონენტს აქვს უფლება:</h3>
-    <ul>
-      <li>მიიღოს ამომწურავი და გასაგები ინფორმაცია მომსახურებისა და ტარიფების შესახებ;</li>
-      <li>მიიღოს ხელშეკრულებით გათვალისწინებული ხარისხის მომსახურება;</li>
-      <li>წარადგინოს საჩივარი და მოითხოვოს მისი დროული განხილვა;</li>
-      <li>მიიღოს წინასწარი შეტყობინება მომსახურების პირობების ცვლილებაზე;</li>
-      <li>მიმართოს მომხმარებელთა ინტერესების საზოგადოებრივ დამცველს.</li>
-    </ul>
-    <h3>აბონენტი ვალდებულია:</h3>
-    <ul>
-      <li>დროულად გადაიხადოს ხელშეკრულებით განსაზღვრული საფასური;</li>
-      <li>დაიცვას ხელშეკრულების პირობები და არ ხელყოს სხვა მომხმარებელთა ან ქსელის მუშაობა;</li>
-      <li>აცნობოს კომპანიას საკონტაქტო მონაცემების ცვლილების შესახებ.</li>
-    </ul>
-    <p class="todo">[შეამოწმეთ და დააზუსტეთ ეს სია თქვენი ხელშეკრულებებისა და რეგლამენტის მიხედვით]</p>
+    <div class="wrap">
+      <p class="eyebrow">უფლებები</p>
+      <h2 id="h-uflebebi">აბონენტის უფლებები და ვალდებულებები</h2>
+      <div class="two" style="margin-top:28px">
+        <div class="card">
+          <h3>აბონენტს აქვს უფლება:</h3>
+          <ul>
+            <li>მიიღოს ამომწურავი ინფორმაცია მომსახურებისა და ტარიფების შესახებ;</li>
+            <li>მიიღოს ხელშეკრულებით გათვალისწინებული ხარისხის მომსახურება;</li>
+            <li>წარადგინოს საჩივარი და მოითხოვოს მისი დროული განხილვა;</li>
+            <li>მიიღოს წინასწარი შეტყობინება პირობების ცვლილებაზე;</li>
+            <li>მიმართოს მომხმარებელთა ინტერესების საზოგადოებრივ დამცველს.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>აბონენტი ვალდებულია:</h3>
+          <ul>
+            <li>დროულად გადაიხადოს ხელშეკრულებით განსაზღვრული საფასური;</li>
+            <li>დაიცვას ხელშეკრულების პირობები;</li>
+            <li>აცნობოს კომპანიას საკონტაქტო მონაცემების ცვლილება.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="defender" aria-labelledby="h-defender">
-    <h2 id="h-defender">მომხმარებელთა ინტერესების საზოგადოებრივი დამცველის სამსახური</h2>
-    <p>სატელეკომუნიკაციო მომსახურების მომხმარებლებს შეუძლიათ მიმართონ მომხმარებელთა ინტერესების საზოგადოებრივი დამცველის სამსახურს:</p>
-    <dl>
-      <dt>ელ-ფოსტა</dt><dd><a href="mailto:defender@comcom.ge">defender@comcom.ge</a></dd>
-      <dt>იურიდიული მისამართი</dt><dd>ქ. თბილისი, წმინდა ქეთევან დედოფლის გამზირი №59 / ლეხ კაჩინსკის ქუჩა №4</dd>
-    </dl>
+  <!-- DEFENDER -->
+  <section id="defender" class="alt" aria-labelledby="h-def">
+    <div class="wrap">
+      <p class="eyebrow">მომხმარებლის დაცვა</p>
+      <h2 id="h-def">მომხმარებელთა ინტერესების საზოგადოებრივი დამცველი</h2>
+      <p class="lead">სატელეკომუნიკაციო მომსახურების მომხმარებლებს შეუძლიათ მიმართონ:</p>
+      <div class="card" style="max-width:640px">
+        <dl>
+          <dt>ელ-ფოსტა</dt><dd><a href="mailto:defender@comcom.ge">defender@comcom.ge</a></dd>
+          <dt>მისამართი</dt><dd>ქ. თბილისი, წმინდა ქეთევან დედოფლის გამზირი №59 / ლეხ კაჩინსკის ქუჩა №4</dd>
+        </dl>
+      </div>
+    </div>
   </section>
 
-  <section id="kontaktebi" aria-labelledby="h-kontaktebi">
-    <h2 id="h-kontaktebi">კონტაქტი</h2>
-    <dl>
-      <dt>ცხელი ხაზი (24 სთ)</dt><dd><span class="todo">[ნომერი]</span></dd>
-      <dt>ელ-ფოსტა</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>ოფისის მისამართი</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-      <dt>სამუშაო საათები</dt><dd><span class="todo">[შეავსეთ]</span></dd>
-    </dl>
+  <!-- CONTACTS -->
+  <section id="kontaktebi" aria-labelledby="h-kont">
+    <div class="wrap">
+      <div class="card dark">
+        <p class="eyebrow">კონტაქტი</p>
+        <h2 id="h-kont" style="color:#fff">დაგვიკავშირდით</h2>
+        <dl>
+          <dt style="color:#cfe3ff">ცხელი ხაზი (24 სთ)</dt><dd><span class="todo">[ნომერი]</span></dd>
+          <dt style="color:#cfe3ff">ელ-ფოსტა</dt><dd><span class="todo">[ელ-ფოსტა]</span></dd>
+          <dt style="color:#cfe3ff">ოფისის მისამართი</dt><dd><span class="todo">[მისამართი]</span></dd>
+          <dt style="color:#cfe3ff">სამუშაო საათები</dt><dd><span class="todo">[საათები]</span></dd>
+        </dl>
+      </div>
+    </div>
   </section>
 
-  <section id="xelmisawvdomoba" aria-labelledby="h-xelmis">
-    <h2 id="h-xelmis">ხელმისაწვდომობა შეზღუდული შესაძლებლობის მქონე პირებისთვის</h2>
-    <p>ამ ვებგვერდზე მოცემული მომსახურების პირობები ტექსტური სახით არის ხელმისაწვდომი. მომსახურების პირობების გაცნობა შესაძლებელია აგრეთვე ცხელი ხაზის მეშვეობით <span class="todo">[ნომერი]</span> ან ელ-ფოსტით <span class="todo">[შეავსეთ]</span>.</p>
+  <!-- ACCESSIBILITY -->
+  <section aria-labelledby="h-access" style="padding-top:0">
+    <div class="wrap">
+      <div class="access">
+        <h3 id="h-access">ხელმისაწვდომობა</h3>
+        <p>ამ ვებგვერდზე მოცემული მომსახურების პირობები ტექსტურ სახითაა ხელმისაწვდომი. შეზღუდული შესაძლებლობის მქონე პირებს ასევე შეუძლიათ პირობებს გაეცნონ ცხელი ხაზით <span class="todo">[ნომერი]</span> ან ელ-ფოსტით <span class="todo">[ელ-ფოსტა]</span>.</p>
+      </div>
+    </div>
   </section>
 
-</div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>© <span class="todo">[წელი]</span> MARSNET. ყველა უფლება დაცულია.</p>
-    <p>ბოლო განახლება: <span class="todo">[თარიღი]</span></p>
+  <div class="wrap cols">
+    <div>
+      <b>MARSNET</b>
+      <p style="margin:8px 0 0">უსადენო ინტერნეტის მიმწოდებელი</p>
+      <p style="margin:8px 0 0"><span class="todo">[იურიდიული სახელწოდება]</span> · ს/კ <span class="todo">[კოდი]</span></p>
+    </div>
+    <div>
+      <b>გვერდები</b>
+      <p style="margin:8px 0 0"><a href="#tarifebi">ტარიფები</a></p>
+      <p style="margin:4px 0 0"><a href="#sachivrebi">საჩივრები</a></p>
+      <p style="margin:4px 0 0"><a href="#uflebebi">უფლებები</a></p>
+    </div>
+    <div>
+      <b>კონტაქტი</b>
+      <p style="margin:8px 0 0"><span class="todo">[ნომერი]</span></p>
+      <p style="margin:4px 0 0"><span class="todo">[ელ-ფოსტა]</span></p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:28px;opacity:.8">
+    <p style="margin:0">© 2026 MARSNET · ბოლო განახლება: <span class="todo">[თარიღი]</span></p>
   </div>
 </footer>
+
+<script>
+  // ტარიფების ჩანართები (ფიზიკური / იურიდიული)
+  const tabs = document.querySelectorAll('[role="tab"]');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('[role="tabpanel"]').forEach(p => p.hidden = true);
+      document.getElementById(tab.dataset.tab).hidden = false;
+    });
+  });
+</script>
 
 </body>
 </html>
